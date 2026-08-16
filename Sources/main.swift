@@ -120,10 +120,10 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         m.addItem(.separator())
-        m.addItem(action("Vaihda ruokalista…", #selector(pick), key: ","))
-        m.addItem(action("Avaa selaimessa", #selector(openWeb), key: "o"))
-        m.addItem(action("Päivitä", #selector(refresh), key: "r"))
-        m.addItem(action("Lopeta", #selector(quit), key: "q"))
+        m.addItem(action("Vaihda ruokalista…", #selector(pick), key: ",", symbol: "list.bullet"))
+        m.addItem(action("Avaa selaimessa", #selector(openWeb), key: "o", symbol: "safari"))
+        m.addItem(action("Päivitä", #selector(refresh), key: "r", symbol: "arrow.clockwise"))
+        m.addItem(action("Lopeta", #selector(quit), key: "q", symbol: "xmark.circle"))
     }
 
     private func rows(for day: DayMenu) -> [NSMenuItem] {
@@ -182,9 +182,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         return mi
     }
 
-    private func action(_ title: String, _ sel: Selector, key: String) -> NSMenuItem {
+    private func action(_ title: String, _ sel: Selector, key: String, symbol: String) -> NSMenuItem {
         let mi = NSMenuItem(title: title, action: sel, keyEquivalent: key)
         mi.target = self
+        // Template images pick up the menu's own tint, so they dim with a disabled row.
+        mi.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 13, weight: .regular))
+        mi.image?.isTemplate = true
         return mi
     }
 
